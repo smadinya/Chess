@@ -1,69 +1,79 @@
-# Prerequisites
-*.d
+# ── Visual Studio ──────────────────────────────────────────────────────────
+# Per-user IDE state (open files, caches, Copilot snapshots, launch.vs.json, ...)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.ipch
+ipch/
+*.aps
 
-# Compiled Object files
-*.slo
-*.lo
+# VS "Open Folder" CMake build output (default buildRoot is out/build/<config>)
+out/
+
+# ── CMake ──────────────────────────────────────────────────────────────────
+build/
+Build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+compile_commands.json
+_deps/
+Makefile
+# Personal presets; the shared CMakePresets.json should be committed
+CMakeUserPresets.json
+
+# ── Compiled output ────────────────────────────────────────────────────────
+# Object files
 *.o
 *.obj
+*.slo
+*.lo
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+# Libraries
+*.a
+*.la
+*.lai
+*.lib
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
-
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
 
 # Executables
 *.exe
 *.out
 *.app
 
-# Build directories
-build/
-Build/
-build-*/
+# Linker / debugger artifacts
+*.ilk
+*.pdb
+*.exp
+*.idb
+*.dwo
+*.d
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
+# ── Misc ───────────────────────────────────────────────────────────────────
+Testing/
+.cache/
+vcpkg_installed/
 *.tmp
 *.log
 *.bak
 *.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+.vscode/
+.DS_Store
+Thumbs.db
