@@ -40,6 +40,9 @@ void Ship::Draw() const {
 }
 
 void Ship::Update(float dt, float screenW, float screenH) {
+	// -- Lower Timer -----------------------
+	shootTimer = std::max(0.0f, shootTimer - dt);
+
 	// -- Rotation --------------------------
 	if (IsKeyDown(KEY_LEFT)) rotation -= ROTATION_SPEED * dt;
 	if (IsKeyDown(KEY_RIGHT)) rotation += ROTATION_SPEED * dt;
@@ -68,5 +71,12 @@ void Ship::Update(float dt, float screenW, float screenH) {
 	if (pos.x > screenW)	pos.x -= screenW;
 	if (pos.y < 0.0f)		pos.y += screenH;
 	if (pos.y > screenH)	pos.y -= screenH;
+}
+
+bool Ship::canShoot() {
+	// we run on a .25 second timer. 
+	if (shootTimer > 0.0f) return false;
+	shootTimer = SHOOT_COOLDOWN;
+	return true;
 }
 
